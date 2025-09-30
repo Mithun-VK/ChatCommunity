@@ -146,18 +146,22 @@ const RoomList = ({ userId, selectedRoomId, onRoomSelect }: RoomListProps) => {
   };
 
   return (
-    <Card className="h-full border-border bg-card">
-      <div className="p-4 border-b border-border flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-foreground">Rooms</h2>
+    <Card className="h-full border-border bg-card/50 backdrop-blur-xl rounded-2xl overflow-hidden">
+      <div className="p-4 border-b border-border flex items-center justify-between bg-gradient-to-r from-primary/5 to-accent/5">
+        <h2 className="text-lg font-display font-bold text-foreground">Rooms</h2>
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
           <DialogTrigger asChild>
-            <Button size="icon" variant="ghost">
+            <Button 
+              size="icon" 
+              variant="ghost"
+              className="hover:bg-primary hover:text-primary-foreground transition-all duration-200 rounded-xl"
+            >
               <Plus className="h-4 w-4" />
             </Button>
           </DialogTrigger>
-          <DialogContent>
+          <DialogContent className="rounded-2xl">
             <DialogHeader>
-              <DialogTitle>Create New Room</DialogTitle>
+              <DialogTitle className="text-2xl font-display">Create New Room</DialogTitle>
             </DialogHeader>
             <form onSubmit={createRoom} className="space-y-4">
               <div className="space-y-2">
@@ -187,7 +191,10 @@ const RoomList = ({ userId, selectedRoomId, onRoomSelect }: RoomListProps) => {
                   onCheckedChange={setIsPrivate}
                 />
               </div>
-              <Button type="submit" className="w-full">
+              <Button 
+                type="submit" 
+                className="w-full bg-gradient-to-r from-primary to-accent hover:opacity-90 transition-opacity rounded-xl h-12 font-semibold"
+              >
                 Create Room
               </Button>
             </form>
@@ -200,10 +207,14 @@ const RoomList = ({ userId, selectedRoomId, onRoomSelect }: RoomListProps) => {
           {rooms.map((room) => {
             const isMember = userRooms.includes(room.id);
             return (
-              <div key={room.id} className="flex items-center gap-2">
+              <div key={room.id} className="flex items-center gap-2 animate-slide-in">
                 <Button
                   variant={selectedRoomId === room.id ? "secondary" : "ghost"}
-                  className="flex-1 justify-start text-left"
+                  className={`flex-1 justify-start text-left rounded-xl transition-all duration-200 ${
+                    selectedRoomId === room.id 
+                      ? "bg-gradient-to-r from-primary/20 to-accent/20 border border-primary/30" 
+                      : "hover:bg-muted/50"
+                  }`}
                   onClick={() => {
                     if (isMember) {
                       onRoomSelect(room.id, room.name);
@@ -212,17 +223,18 @@ const RoomList = ({ userId, selectedRoomId, onRoomSelect }: RoomListProps) => {
                   disabled={!isMember}
                 >
                   {room.is_private ? (
-                    <Lock className="h-4 w-4 mr-2" />
+                    <Lock className="h-4 w-4 mr-2 text-amber-500" />
                   ) : (
-                    <Hash className="h-4 w-4 mr-2" />
+                    <Hash className="h-4 w-4 mr-2 text-primary" />
                   )}
-                  <span className="truncate">{room.name}</span>
+                  <span className="truncate font-medium">{room.name}</span>
                 </Button>
                 {!isMember && (
                   <Button
                     size="sm"
                     variant="outline"
                     onClick={() => joinRoom(room.id)}
+                    className="rounded-xl hover:bg-primary hover:text-primary-foreground transition-all duration-200"
                   >
                     Join
                   </Button>

@@ -104,29 +104,35 @@ const Index = () => {
 
   return (
     <div className="h-screen flex flex-col bg-background">
-      <header className="border-b border-border bg-card px-6 py-4">
+      <header className="border-b border-border bg-card/50 backdrop-blur-xl px-6 py-4 animate-fade-in">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-glow">
-              <MessageSquare className="w-5 h-5 text-primary-foreground" />
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary via-accent to-primary animate-glow-pulse flex items-center justify-center">
+              <MessageSquare className="w-6 h-6 text-primary-foreground" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-foreground">
-                Multithreaded Chat Server
+              <h1 className="text-2xl font-display font-bold text-foreground tracking-tight">
+                Chat Server
               </h1>
-              <p className="text-sm text-muted-foreground">
-                Logged in as @{profile.username}
+              <p className="text-sm text-muted-foreground flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                @{profile.username}
               </p>
             </div>
           </div>
-          <Button onClick={handleSignOut} variant="outline" size="sm">
+          <Button 
+            onClick={handleSignOut} 
+            variant="outline" 
+            size="sm"
+            className="hover:bg-destructive hover:text-destructive-foreground transition-all duration-200"
+          >
             <LogOut className="h-4 w-4 mr-2" />
             Sign Out
           </Button>
         </div>
       </header>
 
-      <div className="flex-1 flex gap-4 p-4 overflow-hidden">
+      <div className="flex-1 flex gap-4 p-4 overflow-hidden animate-slide-up">
         <div className="w-64 flex-shrink-0">
           <RoomList
             userId={user.id}
@@ -135,7 +141,7 @@ const Index = () => {
           />
         </div>
 
-        <div className="flex-1 min-w-0">
+        <div className="flex-1 min-w-0 animate-fade-in">
           {selectedRoomId ? (
             <ChatRoom
               roomId={selectedRoomId}
@@ -144,13 +150,29 @@ const Index = () => {
               username={profile.username}
             />
           ) : (
-            <div className="h-full flex items-center justify-center border border-border rounded-lg bg-card">
-              <div className="text-center text-muted-foreground">
-                <MessageSquare className="h-16 w-16 mx-auto mb-4 opacity-50" />
-                <h2 className="text-2xl font-semibold mb-2">
-                  Welcome to Chat Server
-                </h2>
-                <p>Select a room from the sidebar to start chatting</p>
+            <div className="h-full flex items-center justify-center border border-border rounded-2xl bg-gradient-to-br from-card to-card/50 backdrop-blur-sm">
+              <div className="text-center text-muted-foreground animate-slide-up space-y-6 p-8">
+                <div className="relative">
+                  <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full" />
+                  <MessageSquare className="h-20 w-20 mx-auto relative text-primary animate-glow-pulse" />
+                </div>
+                <div className="space-y-2">
+                  <h2 className="text-3xl font-display font-bold text-foreground">
+                    Welcome to Chat Server
+                  </h2>
+                  <p className="text-lg">Select a room from the sidebar to start chatting</p>
+                </div>
+                <div className="flex items-center justify-center gap-2 text-sm">
+                  <div className="flex -space-x-2">
+                    {[1, 2, 3].map((i) => (
+                      <div
+                        key={i}
+                        className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-accent border-2 border-background"
+                      />
+                    ))}
+                  </div>
+                  <span className="text-muted-foreground">Join the conversation</span>
+                </div>
               </div>
             </div>
           )}

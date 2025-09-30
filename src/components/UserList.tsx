@@ -73,35 +73,47 @@ const UserList = ({ roomId }: UserListProps) => {
 
   if (!roomId) {
     return (
-      <Card className="h-full border-border bg-card flex items-center justify-center">
-        <div className="text-center text-muted-foreground">
-          <Users className="h-8 w-8 mx-auto mb-2" />
-          <p className="text-sm">Select a room to view users</p>
+      <Card className="h-full border-border bg-card/50 backdrop-blur-xl rounded-2xl flex items-center justify-center">
+        <div className="text-center text-muted-foreground space-y-3 p-8">
+          <div className="relative">
+            <div className="absolute inset-0 bg-primary/20 blur-2xl rounded-full" />
+            <Users className="h-12 w-12 mx-auto relative text-primary" />
+          </div>
+          <p className="text-sm font-medium">Select a room to view members</p>
         </div>
       </Card>
     );
   }
 
   return (
-    <Card className="h-full border-border bg-card">
-      <div className="p-4 border-b border-border">
-        <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-          <Users className="h-5 w-5" />
+    <Card className="h-full border-border bg-card/50 backdrop-blur-xl rounded-2xl overflow-hidden">
+      <div className="p-4 border-b border-border bg-gradient-to-r from-primary/5 to-accent/5">
+        <h2 className="text-lg font-display font-bold text-foreground flex items-center gap-2">
+          <Users className="h-5 w-5 text-primary" />
           Members ({users.length})
         </h2>
       </div>
 
       <ScrollArea className="h-[calc(100%-73px)]">
-        <div className="p-4 space-y-3">
-          {users.map((user) => (
-            <div key={user.id} className="flex items-center gap-3">
-              <Avatar className="h-8 w-8">
-                <AvatarFallback className="bg-primary text-primary-foreground text-xs">
-                  {user.username.slice(0, 2).toUpperCase()}
-                </AvatarFallback>
-              </Avatar>
+        <div className="p-4 space-y-2">
+          {users.map((user, index) => (
+            <div 
+              key={user.id} 
+              className="flex items-center gap-3 p-3 rounded-xl hover:bg-muted/50 transition-all duration-200 animate-fade-in"
+              style={{ animationDelay: `${index * 0.05}s` }}
+            >
+              <div className="relative">
+                <Avatar className="h-10 w-10 ring-2 ring-background">
+                  <AvatarFallback className="bg-gradient-to-br from-primary to-accent text-primary-foreground text-sm font-semibold">
+                    {user.username.slice(0, 2).toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+                {user.status === "online" && (
+                  <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-500 rounded-full border-2 border-background animate-pulse" />
+                )}
+              </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-foreground truncate">
+                <p className="text-sm font-semibold text-foreground truncate">
                   {user.display_name || user.username}
                 </p>
                 <p className="text-xs text-muted-foreground truncate">
@@ -110,7 +122,11 @@ const UserList = ({ roomId }: UserListProps) => {
               </div>
               <Badge
                 variant={user.status === "online" ? "default" : "secondary"}
-                className="text-xs"
+                className={`text-xs rounded-full ${
+                  user.status === "online" 
+                    ? "bg-gradient-to-r from-green-500 to-emerald-500" 
+                    : ""
+                }`}
               >
                 {user.status}
               </Badge>

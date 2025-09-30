@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { Send, Lock } from "lucide-react";
+import { Send, Lock, Hash } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { formatDistanceToNow } from "date-fns";
 
@@ -203,25 +203,27 @@ const ChatRoom = ({ roomId, roomName, userId, username }: ChatRoomProps) => {
   };
 
   return (
-    <Card className="flex flex-col h-full border-border bg-card">
-      <div className="p-4 border-b border-border flex items-center gap-2">
-        <h2 className="text-xl font-semibold text-foreground">{roomName}</h2>
-        <Badge variant="secondary" className="text-xs">
+    <Card className="flex flex-col h-full border-border bg-card/50 backdrop-blur-xl rounded-2xl overflow-hidden">
+      <div className="p-4 border-b border-border flex items-center gap-3 bg-gradient-to-r from-primary/5 to-accent/5">
+        <Hash className="h-5 w-5 text-primary" />
+        <h2 className="text-xl font-display font-bold text-foreground">{roomName}</h2>
+        <Badge variant="secondary" className="text-xs rounded-full">
           {messages.length} messages
         </Badge>
       </div>
 
       <ScrollArea className="flex-1 p-4">
         <div className="space-y-4">
-          {messages.map((message) => (
+          {messages.map((message, index) => (
             <div
               key={message.id}
-              className={`flex gap-3 ${
+              className={`flex gap-3 animate-fade-in ${
                 message.sender_id === userId ? "flex-row-reverse" : ""
               }`}
+              style={{ animationDelay: `${index * 0.05}s` }}
             >
-              <Avatar className="h-8 w-8">
-                <AvatarFallback className="bg-primary text-primary-foreground text-xs">
+              <Avatar className="h-10 w-10 ring-2 ring-background">
+                <AvatarFallback className="bg-gradient-to-br from-primary to-accent text-primary-foreground text-sm font-semibold">
                   {message.profiles.username.slice(0, 2).toUpperCase()}
                 </AvatarFallback>
               </Avatar>
@@ -230,8 +232,8 @@ const ChatRoom = ({ roomId, roomName, userId, username }: ChatRoomProps) => {
                   message.sender_id === userId ? "items-end" : "items-start"
                 } max-w-[70%]`}
               >
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-sm font-medium text-foreground">
+                <div className="flex items-center gap-2 mb-1 px-1">
+                  <span className="text-sm font-semibold text-foreground">
                     {message.profiles.display_name || message.profiles.username}
                   </span>
                   <span className="text-xs text-muted-foreground">
@@ -240,17 +242,17 @@ const ChatRoom = ({ roomId, roomName, userId, username }: ChatRoomProps) => {
                     })}
                   </span>
                   {message.is_private && (
-                    <Lock className="h-3 w-3 text-muted-foreground" />
+                    <Lock className="h-3 w-3 text-amber-500" />
                   )}
                 </div>
                 <div
-                  className={`rounded-lg px-4 py-2 ${
+                  className={`rounded-2xl px-4 py-3 shadow-sm transition-all duration-200 hover:shadow-md ${
                     message.sender_id === userId
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-secondary text-secondary-foreground"
+                      ? "bg-gradient-to-br from-primary to-accent text-primary-foreground"
+                      : "bg-secondary/80 text-secondary-foreground"
                   }`}
                 >
-                  <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                  <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.content}</p>
                 </div>
               </div>
             </div>
@@ -259,15 +261,21 @@ const ChatRoom = ({ roomId, roomName, userId, username }: ChatRoomProps) => {
         </div>
 
         {typingUsers.length > 0 && (
-          <div className="mt-4 text-sm text-muted-foreground italic">
-            {typingUsers.join(", ")} {typingUsers.length === 1 ? "is" : "are"}{" "}
-            typing...
+          <div className="mt-4 flex items-center gap-2 text-sm text-muted-foreground italic animate-pulse">
+            <div className="flex gap-1">
+              <div className="w-2 h-2 rounded-full bg-primary animate-bounce" style={{ animationDelay: "0s" }} />
+              <div className="w-2 h-2 rounded-full bg-primary animate-bounce" style={{ animationDelay: "0.2s" }} />
+              <div className="w-2 h-2 rounded-full bg-primary animate-bounce" style={{ animationDelay: "0.4s" }} />
+            </div>
+            <span>
+              {typingUsers.join(", ")} {typingUsers.length === 1 ? "is" : "are"} typing...
+            </span>
           </div>
         )}
       </ScrollArea>
 
-      <form onSubmit={sendMessage} className="p-4 border-t border-border">
-        <div className="flex gap-2">
+      <form onSubmit={sendMessage} className="p-4 border-t border-border bg-gradient-to-r from-muted/30 to-muted/10">
+        <div className="flex gap-3">
           <Input
             value={newMessage}
             onChange={(e) => {
@@ -275,10 +283,15 @@ const ChatRoom = ({ roomId, roomName, userId, username }: ChatRoomProps) => {
               handleTyping();
             }}
             placeholder="Type a message..."
-            className="flex-1"
+            className="flex-1 rounded-xl border-2 focus:border-primary transition-all duration-200 bg-background/50"
           />
-          <Button type="submit" size="icon" disabled={!newMessage.trim()}>
-            <Send className="h-4 w-4" />
+          <Button 
+            type="submit" 
+            size="icon" 
+            disabled={!newMessage.trim()}
+            className="rounded-xl w-12 h-12 bg-gradient-to-br from-primary to-accent hover:opacity-90 transition-all duration-200 disabled:opacity-50"
+          >
+            <Send className="h-5 w-5" />
           </Button>
         </div>
       </form>

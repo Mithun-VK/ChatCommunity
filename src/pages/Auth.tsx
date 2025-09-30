@@ -73,22 +73,29 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4">
-      <Card className="w-full max-w-md border-border bg-card">
-        <CardHeader className="text-center space-y-4">
-          <div className="mx-auto w-16 h-16 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-glow">
-            <MessageSquare className="w-8 h-8 text-primary-foreground" />
+    <div className="min-h-screen flex items-center justify-center bg-background p-4 relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/10" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(147,51,234,0.1),transparent)]" />
+      
+      <Card className="w-full max-w-md border-border bg-card/80 backdrop-blur-xl rounded-2xl shadow-2xl relative z-10 animate-slide-up">
+        <CardHeader className="text-center space-y-6 pb-8">
+          <div className="mx-auto w-20 h-20 rounded-2xl bg-gradient-to-br from-primary via-accent to-primary animate-glow-pulse flex items-center justify-center">
+            <MessageSquare className="w-10 h-10 text-primary-foreground" />
           </div>
-          <CardTitle className="text-3xl font-bold">Chat Server</CardTitle>
-          <CardDescription>
-            Professional multithreaded chat with real-time messaging
-          </CardDescription>
+          <div className="space-y-2">
+            <CardTitle className="text-4xl font-display font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+              Chat Server
+            </CardTitle>
+            <CardDescription className="text-base">
+              Professional multithreaded chat with real-time messaging
+            </CardDescription>
+          </div>
         </CardHeader>
-        <CardContent>
+        <CardContent className="pb-8">
           <Tabs defaultValue="signin" className="w-full">
-            <TabsList className="grid w-full grid-cols-2 mb-8">
-              <TabsTrigger value="signin">Sign In</TabsTrigger>
-              <TabsTrigger value="signup">Sign Up</TabsTrigger>
+            <TabsList className="grid w-full grid-cols-2 mb-8 p-1 bg-muted/50 rounded-xl h-12">
+              <TabsTrigger value="signin" className="rounded-lg font-semibold">Sign In</TabsTrigger>
+              <TabsTrigger value="signup" className="rounded-lg font-semibold">Sign Up</TabsTrigger>
             </TabsList>
 
             <TabsContent value="signin">
@@ -100,6 +107,7 @@ const Auth = () => {
                     name="email"
                     type="email"
                     placeholder="user@example.com"
+                    className="rounded-xl h-11"
                     required
                   />
                 </div>
@@ -110,10 +118,15 @@ const Auth = () => {
                     name="password"
                     type="password"
                     placeholder="••••••••"
+                    className="rounded-xl h-11"
                     required
                   />
                 </div>
-                <Button type="submit" className="w-full" disabled={loading}>
+                <Button 
+                  type="submit" 
+                  className="w-full bg-gradient-to-r from-primary to-accent hover:opacity-90 transition-opacity rounded-xl h-12 font-semibold text-base" 
+                  disabled={loading}
+                >
                   {loading ? "Signing in..." : "Sign In"}
                 </Button>
               </form>
@@ -128,6 +141,7 @@ const Auth = () => {
                     name="username"
                     type="text"
                     placeholder="username"
+                    className="rounded-xl h-11"
                     required
                   />
                 </div>
@@ -138,6 +152,7 @@ const Auth = () => {
                     name="email"
                     type="email"
                     placeholder="user@example.com"
+                    className="rounded-xl h-11"
                     required
                   />
                 </div>
@@ -149,10 +164,15 @@ const Auth = () => {
                     type="password"
                     placeholder="••••••••"
                     minLength={6}
+                    className="rounded-xl h-11"
                     required
                   />
                 </div>
-                <Button type="submit" className="w-full" disabled={loading}>
+                <Button 
+                  type="submit" 
+                  className="w-full bg-gradient-to-r from-primary to-accent hover:opacity-90 transition-opacity rounded-xl h-12 font-semibold text-base" 
+                  disabled={loading}
+                >
                   {loading ? "Creating account..." : "Create Account"}
                 </Button>
               </form>
