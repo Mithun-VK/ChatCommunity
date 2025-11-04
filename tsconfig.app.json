@@ -26,5 +26,5 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src"]
+  "include": ["src", "backend/src/server.ts", "backend/src/lib/deadlockPrevention.ts", "backend/src/lib/messageQueue.ts", "backend/src/lib/mutex.ts", "backend/src/services", "backend/src/workers", "backend/hooks/useWebSocket.ts", "backend/context"]
 }
